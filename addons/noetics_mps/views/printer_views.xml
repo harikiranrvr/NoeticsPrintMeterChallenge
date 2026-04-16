@@ -1,0 +1,66 @@
+<odoo>
+    <record id="view_printer_tree" model="ir.ui.view">
+        <field name="name">noetics_mps.printer.tree</field>
+        <field name="model">noetics_mps.printer</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+                <field name="serial_number"/>
+                <field name="customer_id"/>
+                <field name="black_rate"/>
+                <field name="color_rate"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_printer_form" model="ir.ui.view">
+        <field name="name">noetics_mps.printer.form</field>
+        <field name="model">noetics_mps.printer</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="fetch_and_import_meter_readings" type="object" string="Fetch Latest Meter Readings" class="oe_highlight"/>
+                </header>
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="serial_number"/>
+                        <field name="customer_id"/>
+                        <field name="black_rate"/>
+                        <field name="color_rate"/>
+                    </group>
+                    <group string="Usage (Current Month)">
+                        <field name="current_month_black_usage" readonly="1"/>
+                        <field name="current_month_color_usage" readonly="1"/>
+                    </group>
+                    <group string="Billing (Current Month)">
+                        <field name="current_month_black_cost" readonly="1"/>
+                        <field name="current_month_color_cost" readonly="1"/>
+                        <field name="current_month_total_cost" readonly="1"/>
+                    </group>
+                    <notebook>
+                        <page string="Meter Readings">
+                            <field name="meter_reading_ids">
+                                <tree>
+                                    <field name="reading_date"/>
+                                    <field name="black_count"/>
+                                    <field name="color_count"/>
+                                    <field name="source"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_printer" model="ir.actions.act_window">
+        <field name="name">Printers</field>
+        <field name="res_model">noetics_mps.printer</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem id="menu_noetics_mps_root" name="Managed Print" sequence="10"/>
+    <menuitem id="menu_noetics_mps_printer" name="Printers" parent="menu_noetics_mps_root" action="action_printer" sequence="20"/>
+</odoo>

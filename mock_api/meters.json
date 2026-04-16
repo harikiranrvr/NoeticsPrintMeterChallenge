@@ -1,0 +1,145 @@
+[
+    {
+        "serial": "ABC123",
+        "timestamp": "2026-04-02T00:00:00Z",
+        "black": 12000,
+        "color": 3000
+    },
+    {
+        "serial": "ABC123",
+        "timestamp": "2026-04-12T00:00:00Z",
+        "black": 15000,
+        "color": 4000
+    },
+    {
+        "serial": "ABC123",
+        "timestamp": "2026-03-15T00:00:00Z",
+        "black": 15000,
+        "color": 3500
+    },
+    {
+        "serial": "ABC123",
+        "timestamp": "2026-03-15T00:00:00Z",
+        "black": 15000,
+        "color": 3500
+    },
+    {
+        "serial": "XYZ789",
+        "timestamp": "2026-03-01T00:00:00Z",
+        "black": 8000,
+        "color": 1500
+    },
+    {
+        "serial": "XYZ789",
+        "timestamp": "2026-03-20T00:00:00Z",
+        "black": 9000,
+        "color": 1800
+    },
+    {
+        "serial": "LMN456",
+        "timestamp": "2026-03-10T12:00:00Z",
+        "black": 5000,
+        "color": 500
+    },
+    {
+        "serial": "DOES_NOT_EXIST",
+        "timestamp": "2026-03-05T00:00:00Z",
+        "black": 2000,
+        "color": 200
+    },
+    {
+        "serial": "RESET001",
+        "timestamp": "2026-03-01T00:00:00Z",
+        "black": 10000,
+        "color": 2000
+    },
+    {
+        "serial": "RESET001",
+        "timestamp": "2026-03-25T00:00:00Z",
+        "black": 2000,
+        "color": 500
+    },
+    {
+        "serial": "CONFLICT1",
+        "timestamp": "2026-03-12T00:00:00Z",
+        "black": 7000,
+        "color": 1200
+    },
+    {
+        "serial": "CONFLICT1",
+        "timestamp": "2026-03-12T00:00:00Z",
+        "black": 7100,
+        "color": 1250
+    },
+    {
+        "serial": "OUTOFORDER1",
+        "timestamp": "2026-03-20T00:00:00Z",
+        "black": 9000,
+        "color": 1000
+    },
+    {
+        "serial": "OUTOFORDER1",
+        "timestamp": "2026-03-05T00:00:00Z",
+        "black": 6000,
+        "color": 700
+    },
+    {
+        "serial": "BIG001",
+        "timestamp": "2026-03-01T00:00:00Z",
+        "black": 9999999,
+        "color": 888888
+    },
+    {
+        "serial": "BIG001",
+        "timestamp": "2026-03-31T23:59:59Z",
+        "black": 10050000,
+        "color": 900000
+    },
+    {
+        "serial": "PARTIAL1",
+        "timestamp": "2026-03-10T00:00:00Z",
+        "black": 4000
+    },
+    {
+        "serial": "NULL001",
+        "timestamp": "2026-03-10T00:00:00Z",
+        "black": null,
+        "color": 100
+    },
+    {
+        "serial": "FUTURE1",
+        "timestamp": "2027-01-01T00:00:00Z",
+        "black": 1000,
+        "color": 100
+    },
+    {
+        "serial": "NEGATIVE1",
+        "timestamp": "2026-03-10T00:00:00Z",
+        "black": -500,
+        "color": 100
+    },
+    {
+        "serial": "ABC123",
+        "timestamp": "2026-02-28T23:59:59Z",
+        "black": 11000,
+        "color": 2800
+    },
+    {
+        "serial": "MULTI001",
+        "timestamp": "2026-03-01T00:00:00Z",
+        "black": 1000,
+        "color": 100
+    },
+    {
+        "serial": "MULTI001",
+        "timestamp": "2026-03-10T00:00:00Z",
+        "black": 2000,
+        "color": 200
+    },
+    {
+        "serial": "MULTI001",
+        "timestamp": "2026-03-20T00:00:00Z",
+        "black": 3500,
+        "color": 300
+    }
+]

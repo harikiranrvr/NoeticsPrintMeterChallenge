@@ -1,0 +1,60 @@
+networks:
+  odoo17-noetics-challenge:
+
+services:
+  web:
+    build: .
+    platform: linux/amd64
+    container_name: odoo17-noetics-challenge-web
+    depends_on:
+      - db
+      - mock_api
+    ports:
+      - "8869:8069"
+      - "8872:8072"
+    volumes:
+      - odoo17-noetics-challenge-web-data:/var/lib/odoo
+      - ./conf:/etc/odoo
+      - ./addons:/mnt/extra_addons
+    networks:
+      - odoo17-noetics-challenge
+    environment:
+      - PASSWORD_FILE=/run/secrets/postgresql_password
+    secrets:
+      - postgresql_password
+    command: odoo
+
+  db:
+    image: postgres:17
+    container_name: odoo17-noetics-challenge-psql
+    environment:
+      - POSTGRES_DB=postgres
+      - POSTGRES_PASSWORD_FILE=/run/secrets/postgresql_password
+      - POSTGRES_USER=odoo
+      - PGDATA=/var/lib/postgresql/data/pgdata
+    volumes:
+      - odoo17-noetics-challenge-db-data:/var/lib/postgresql/data/pgdata
+    networks:
+      - odoo17-noetics-challenge
+    secrets:
+      - postgresql_password
+    ports:
+      - "54432:5432"
+
+  mock_api:
+    image: nginx:alpine
+    container_name: odoo17-noetics-challenge-mock-api
+    ports:
+      - "8800:80"
+    volumes:
+      - ./mock_api:/usr/share/nginx/html:ro
+    networks:
+      - odoo17-noetics-challenge
+
+volumes:
+  odoo17-noetics-challenge-web-data:
+  odoo17-noetics-challenge-db-data:
+
+secrets:
+  postgresql_password:
+    file: odoo_pg_pass

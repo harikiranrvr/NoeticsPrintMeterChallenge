@@ -1,0 +1,41 @@
+<odoo>
+    <record id="view_meter_reading_tree" model="ir.ui.view">
+        <field name="name">noetics_mps.meter_reading.tree</field>
+        <field name="model">noetics_mps.meter_reading</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="printer_id"/>
+                <field name="reading_date"/>
+                <field name="black_count"/>
+                <field name="color_count"/>
+                <field name="source"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_meter_reading_form" model="ir.ui.view">
+        <field name="name">noetics_mps.meter_reading.form</field>
+        <field name="model">noetics_mps.meter_reading</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="printer_id"/>
+                        <field name="reading_date"/>
+                        <field name="black_count"/>
+                        <field name="color_count"/>
+                        <field name="source"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_meter_reading" model="ir.actions.act_window">
+        <field name="name">Meter Readings</field>
+        <field name="res_model">noetics_mps.meter_reading</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem id="menu_noetics_mps_meter_reading" name="Meter Readings" parent="menu_noetics_mps_root" action="action_meter_reading" sequence="30"/>
+</odoo>

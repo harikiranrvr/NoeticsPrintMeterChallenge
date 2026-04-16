@@ -1,0 +1,3 @@
+id,name,model_id/id,group_id/id,perm_read,perm_write,perm_create,perm_unlink
+access_printer,access_printer,model_noetics_mps_printer,base.group_user,1,1,1,1
+access_meter_reading,access_meter_reading,model_noetics_mps_meter_reading,base.group_user,1,1,1,1
